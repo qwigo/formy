@@ -1,62 +1,82 @@
-from valley.mixins import *
-from valley.properties import BaseProperty as VBaseProperty
+from typing import Any, Dict, List, Optional
+
+from valley.properties import (
+    BaseProperty as VBaseProperty,
+    BooleanProperty,
+    DateProperty,
+    DateTimeProperty,
+    EmailProperty,
+    FloatProperty,
+    IntegerProperty,
+    SlugProperty,
+    StringProperty,
+)
 
 from formy.utils import temp_env
 
 
 class BaseField(VBaseProperty):
-    template = 'formy/fields/base.html'
-    static_assets = tuple()
-    css_classes = ''
-    value = None
-    name = None
-    input_type = 'text'
+    template: str = 'formy/fields/base.html'
+    static_assets: tuple = tuple()
+    css_classes: str = ''
+    value: Any = None
+    name: Optional[str] = None
+    input_type: str = 'text'
 
     def __init__(
             self,
-            default_value=None,
-            required=False,
-            validators=[],
-            verbose_name=None,
-            css_classes=None,
-            placeholder=None,
-            help_text=None,
-            static_assets=None,
-            template=None,
-            **kwargs
-    ):
-        super(BaseField, self).__init__(default_value=default_value,
-                                        required=required,
-                                        validators=validators,
-                                        verbose_name=verbose_name,
-                                        **kwargs)
-        self.default_value = default_value
-        self.required = required
-        self.kwargs = kwargs
+            default_value: Any = None,
+            required: bool = False,
+            validators: Optional[List] = None,
+            verbose_name: Optional[str] = None,
+            css_classes: Optional[str] = None,
+            placeholder: Optional[str] = None,
+            help_text: Optional[str] = None,
+            static_assets: Optional[tuple] = None,
+            template: Optional[str] = None,
+            **kwargs: Any,
+    ) -> None:
+        super().__init__(
+            default_value=default_value,
+            required=required,
+            validators=validators,
+            **kwargs,
+        )
         self.template = template or self.template
         self.static_assets = static_assets or self.static_assets
         self.css_classes = css_classes or self.css_classes
         self.verbose_name = verbose_name
         self.placeholder = placeholder or self.verbose_name
         self.help_text = help_text
-        self.validators = list()
-        self.get_validators()
-        self.validators = set(self.validators)
 
-    def get_verbose_name(self):
-        return self.verbose_name or self.name.replace('_', ' ').title()
+    def get_verbose_name(self) -> str:
+        if self.verbose_name:
+            return self.verbose_name
+        if self.name:
+            return self.name.replace('_', ' ').title()
+        return ''
 
-    def render(self, name=None, value=None, css_classes=None, input_type=None,
-               placeholder=None, choices=None, errors=dict()):
+    def render(
+            self,
+            name: Optional[str] = None,
+            value: Any = None,
+            css_classes: Optional[str] = None,
+            input_type: Optional[str] = None,
+            placeholder: Optional[str] = None,
+            choices: Optional[Dict] = None,
+            errors: Optional[Dict] = None,
+    ) -> str:
+        if errors is None:
+            errors = {}
         name = name or self.name
-        verbose_name = self.verbose_name or name.replace('_', ' ').title()
+        verbose_name = self.verbose_name or (name.replace('_', ' ').title() if name else '')
         value = value or self.value
         choices = choices or self.choices
         input_type = input_type or self.input_type
         placeholder = placeholder or self.placeholder or verbose_name
         error = errors.get(name)
         if css_classes and self.css_classes:
-            css_classes = '{},{}'.format(self.css_classes, css_classes)
+            css_classes = '{} {}'.format(self.css_classes, css_classes)
         elif not css_classes:
             css_classes = self.css_classes
 
@@ -72,19 +92,19 @@ class BaseField(VBaseProperty):
         )
 
 
-class StringField(CharVariableMixin, BaseField):
+class StringField(StringProperty, BaseField):
     pass
 
 
-class SlugField(SlugVariableMixin, BaseField):
+class SlugField(SlugProperty, BaseField):
     pass
 
 
-class EmailField(EmailVariableMixin, BaseField):
+class EmailField(EmailProperty, BaseField):
     input_type = 'email'
 
 
-class IntegerField(IntegerVariableMixin, BaseField):
+class IntegerField(IntegerProperty, BaseField):
     input_type = 'number'
 
 
@@ -92,58 +112,58 @@ class PasswordField(StringField):
     input_type = 'password'
 
 
-class FloatField(FloatVariableMixin, BaseField):
+class FloatField(FloatProperty, BaseField):
     input_type = 'number'
 
 
-class BooleanField(BooleanMixin, BaseField):
+class BooleanField(BooleanProperty, BaseField):
     input_type = 'checkbox'
 
 
-class DateField(DateMixin, BaseField):
+class DateField(DateProperty, BaseField):
     input_type = 'date'
 
     def __init__(
             self,
-            default_value=None,
-            required=True,
-            validators=[],
-            verbose_name=None,
-            auto_now=False,
-            auto_now_add=False,
-            **kwargs):
-        super(
-            DateField,
-            self).__init__(
+            default_value: Any = None,
+            required: bool = True,
+            validators: Optional[List] = None,
+            verbose_name: Optional[str] = None,
+            auto_now: bool = False,
+            auto_now_add: bool = False,
+            **kwargs: Any,
+    ) -> None:
+        super().__init__(
             default_value=default_value,
             required=required,
             validators=validators,
             verbose_name=verbose_name,
-            **kwargs)
+            **kwargs,
+        )
         self.auto_now = auto_now
         self.auto_now_add = auto_now_add
 
 
-class DateTimeField(DateTimeMixin, BaseField):
+class DateTimeField(DateTimeProperty, BaseField):
     input_type = 'datetime-local'
 
     def __init__(
             self,
-            default_value=None,
-            required=True,
-            validators=[],
-            verbose_name=None,
-            auto_now=False,
-            auto_now_add=False,
-            **kwargs):
-        super(
-            DateTimeField,
-            self).__init__(
+            default_value: Any = None,
+            required: bool = True,
+            validators: Optional[List] = None,
+            verbose_name: Optional[str] = None,
+            auto_now: bool = False,
+            auto_now_add: bool = False,
+            **kwargs: Any,
+    ) -> None:
+        super().__init__(
             default_value=default_value,
             required=required,
             validators=validators,
             verbose_name=verbose_name,
-            **kwargs)
+            **kwargs,
+        )
         self.auto_now = auto_now
         self.auto_now_add = auto_now_add
 
@@ -158,9 +178,78 @@ class MultipleChoiceField(BaseField):
 
 class TextAreaField(BaseField):
     template = 'formy/fields/textarea.html'
+    rows: int = 10
+    cols: int = 30
+
+    def __init__(
+            self,
+            default_value: Any = None,
+            required: bool = False,
+            validators: Optional[List] = None,
+            verbose_name: Optional[str] = None,
+            css_classes: Optional[str] = None,
+            placeholder: Optional[str] = None,
+            help_text: Optional[str] = None,
+            static_assets: Optional[tuple] = None,
+            template: Optional[str] = None,
+            rows: int = 10,
+            cols: int = 30,
+            **kwargs: Any,
+    ) -> None:
+        super().__init__(
+            default_value=default_value,
+            required=required,
+            validators=validators,
+            verbose_name=verbose_name,
+            css_classes=css_classes,
+            placeholder=placeholder,
+            help_text=help_text,
+            static_assets=static_assets,
+            template=template,
+            **kwargs,
+        )
+        self.rows = rows
+        self.cols = cols
+
+    def render(
+            self,
+            name: Optional[str] = None,
+            value: Any = None,
+            css_classes: Optional[str] = None,
+            input_type: Optional[str] = None,
+            placeholder: Optional[str] = None,
+            choices: Optional[Dict] = None,
+            errors: Optional[Dict] = None,
+    ) -> str:
+        if errors is None:
+            errors = {}
+        name = name or self.name
+        verbose_name = self.verbose_name or (name.replace('_', ' ').title() if name else '')
+        value = value or self.value
+        input_type = input_type or self.input_type
+        placeholder = placeholder or self.placeholder or verbose_name
+        error = errors.get(name)
+        if css_classes and self.css_classes:
+            css_classes = '{} {}'.format(self.css_classes, css_classes)
+        elif not css_classes:
+            css_classes = self.css_classes
+
+        return temp_env.get_template(self.template).render(
+            name=name,
+            error=error,
+            value=value,
+            verbose_name=verbose_name,
+            placeholder=placeholder,
+            css_classes=css_classes,
+            input_type=input_type,
+            rows=self.rows,
+            cols=self.cols,
+        )
 
 
 class CKEditor(BaseField):
     template = 'formy/fields/ckeditor.html'
     static_assets = (
-        '<script src="https://cdnjs.cloudflare.com/ajax/libs/ckeditor/4.6.2/ckeditor.js" integrity="sha256-TD9khtuB9OoHJICSCe1SngH2RckROdDPDb5JJaUTi7I=" crossorigin="anonymous"></script>')
+        '<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"'
+        ' crossorigin="anonymous"></script>',
+    )
