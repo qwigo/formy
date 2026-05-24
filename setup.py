@@ -1,9 +1,6 @@
 from setuptools import setup, find_packages
-from pip.req import parse_requirements
 
-install_reqs = parse_requirements('requirements.txt', session=False)
-
-version = '1.2.0'
+version = '1.3.1'
 
 LONG_DESCRIPTION = """
 =======================
@@ -22,17 +19,26 @@ setup(
     long_description=LONG_DESCRIPTION,
     classifiers=[
         "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
         "Topic :: Software Development :: Libraries :: Python Modules",
         "Environment :: Web Environment",
     ],
     keywords='form,validations,schema,declarative',
     author='Brian Jinwright',
-    author_email='opensource@capless.io',
+    author_email='bjinwright@qwigo.com',
     maintainer='Brian Jinwright',
     packages=find_packages(),
     url='https://github.com/capless/formy',
-    license='GNU GPL V3',
-    install_requires=[str(ir.req) for ir in install_reqs],
+    license='Apache-2.0',
+    install_requires=[
+        'Jinja2>=3.1.2',
+        'valley>=1.5.8',
+        'envs>=1.4',
+    ],
     include_package_data=True,
     zip_safe=False,
 )

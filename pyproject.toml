@@ -9,6 +9,7 @@ license = "Apache-2.0"
 python = "^3.8"
 valley = "^1.5.8"
 Jinja2 = "^3.1.2"
+envs = "^1.4"
 
 [tool.poetry.dev-dependencies]
 jupyter = "^1.0.0"

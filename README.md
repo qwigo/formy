@@ -4,10 +4,10 @@ Python Forms Library with Jinja2 Templates based on [Valley](https://github.com/
 [![Unittests](https://github.com/capless/formy/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/capless/formy/actions/workflows/main.yml)
 
 ## Python Versions Supported
-  - 2.7
-  - 3.3
-  - 3.4
-  - 3.5 
+  - 3.8
+  - 3.9
+  - 3.10
+  - 3.11
  
 ## Getting Started
 

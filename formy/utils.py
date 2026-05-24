@@ -11,8 +11,8 @@ def get_loaders():
     loaders = [
         PackageLoader('formy', 'templates')
     ]
-    for i in env('TEMPLATE_PACKAGES', [], var_type='list'):
-        loaders.append(PackageLoader(i))
+    for package in env('TEMPLATE_PACKAGES', [], var_type='list'):
+        loaders.append(PackageLoader(package))
     return loaders
 
 
